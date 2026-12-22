@@ -98,7 +98,15 @@ def stage(kind, label):
             [(40,40,2),(110,90,3),(190,30,2),(260,110,2),(330,60,3),(70,170,2),(300,190,2),(150,150,2)]))
     else:
         inner = '<i class="h-ring"></i><i class="h-ring r2"></i><i class="h-big"></i><i class="h-small"></i>'
-    return f'<div class="stage {kind}" role="img" aria-label="{e(label)}"><div class="scene" aria-hidden="true">{inner}</div></div>'
+    return f'<div class="stage" role="img" aria-label="{e(label)}"><div class="scene {kind}" aria-hidden="true">{inner}</div></div>'
+
+def scene_inner(kind):
+    st = stage(kind, '')
+    return st[st.index('<div class="scene'):-len('</div>')]
+
+def hero_stage(label):
+    layers = ''.join(f'<div class="layer l{i+1}" aria-hidden="true">{scene_inner(kd)}</div>' for i,kd in enumerate(('candle','aurora','heart')))
+    return f'<div class="stage hero-stage" role="img" aria-label="{e(label)}">{layers}</div>'
 
 def lang_page(k):
     t = T[k]; dirn = t.get('dir','ltr')
@@ -106,7 +114,7 @@ def lang_page(k):
     desc = t['desc']
     page = head(t['title'], desc, url(k), alternates(), t['html'], dirn, software_ld(t,k,desc))
     shots = ''
-    for i in [1,2,3,4,5,6,7,0]:  # 首张已在首屏展示，画廊从第 2 张开始
+    for i in range(8):
         n = f"phone-0{i+1}"
         alt = f"{t['shot']}: {lights[SHOT_IDX[i]]}"
         shots += (f'<li><img src="/assets/img/{n}-360.webp" srcset="/assets/img/{n}-360.webp 360w, /assets/img/{n}-720.webp 720w" '
@@ -130,7 +138,7 @@ def lang_page(k):
 {badge(t,'',k)}
 <ul class="facts">{facts}</ul>
 </div>
-<div class="hero-shot"><img src="/assets/img/phone-01-720.webp" srcset="/assets/img/phone-01-360.webp 360w, /assets/img/phone-01-720.webp 720w" sizes="(min-width:760px) 320px, 62vw" width="360" height="800" fetchpriority="high" decoding="async" alt="{e(t['shot'])}: {e(lights[SHOT_IDX[0]])}"></div>
+<div class="hero-shot">{hero_stage(t['name']+': '+' / '.join(lights[i] for i in (2,9,4)))}</div>
 </section>
 <section class="gallery live" aria-labelledby="l-h">
 <h2 id="l-h">{e(LIVE[k])}</h2>
