@@ -1,0 +1,28 @@
+# Tipsy Glow (微醺)
+
+> Tipsy Glow (微醺) is a romantic mood light app for couples on Android. It combines 15 living lights, slow instrumental music and 6 white-noise sounds in one full-screen app. Free to download with 30 days of full access, then a single one-time purchase unlocks it for good (no subscription). No account, works offline, collects no data.
+
+## Facts
+- Platform: Android only. Install: https://play.google.com/store/apps/details?id=com.sawyer.afterglow
+- Lights (15): Journey, Warm-up, Candlelight, Breath, Heartbeat, Blush, Fever, After dark, Sunset, Aurora, Flow, Bonfire, Starry Night, Fireflies, Rainy Night
+- Ambient sounds (6): Rain, Fireplace, Summer crickets, Ocean waves, Stream, Thunderstorm
+- Music: slow instrumental tracks, built in, plays with the screen locked
+- App languages (12): English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português, Русский, العربية, Bahasa Indonesia
+- Privacy policy: https://lanxionglab.github.io/tipsy-glow/
+
+## Website (one page per language)
+- [English](https://tipsyglow.corebug.top/en/)
+- [简体中文](https://tipsyglow.corebug.top/zh/)
+- [繁體中文](https://tipsyglow.corebug.top/zh-hant/)
+- [日本語](https://tipsyglow.corebug.top/ja/)
+- [한국어](https://tipsyglow.corebug.top/ko/)
+- [Español](https://tipsyglow.corebug.top/es/)
+- [Français](https://tipsyglow.corebug.top/fr/)
+- [Deutsch](https://tipsyglow.corebug.top/de/)
+- [Português](https://tipsyglow.corebug.top/pt/)
+- [Русский](https://tipsyglow.corebug.top/ru/)
+- [العربية](https://tipsyglow.corebug.top/ar/)
+- [Bahasa Indonesia](https://tipsyglow.corebug.top/id/)
+
+## Optional
+- [Sitemap](https://tipsyglow.corebug.top/sitemap.xml)

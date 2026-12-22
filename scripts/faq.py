@@ -1,0 +1,88 @@
+# FAQ 文案（12 种语言）。事实均来自 listing.md / aso-prompt.md；{lights}{amb}{langs} 由 build.py 用各语言 arb 名称填充。
+SEP = {'zh':'、','zh-hant':'、','ja':'、','ar':'، '}  # 其余用 ", "
+FAQ = {
+'en': ("Frequently asked questions", [
+ ("What is Tipsy Glow?","Tipsy Glow is a romantic mood light for couples on Android. It combines 15 living lights, slow instrumental music and 6 white-noise sounds in one full-screen app."),
+ ("Is Tipsy Glow free?","It is free to download with 30 days of full access. After that, a single one-time purchase unlocks it for good. There is no subscription."),
+ ("Does it need an account or an internet connection?","No. There is no account, it works offline, and it collects no data."),
+ ("Which lights and sounds are included?","Lights: {lights}. Ambient sounds: {amb}. The music is built in."),
+ ("Does the music keep playing when the screen is locked?","Yes. The music is built in, loops seamlessly and keeps playing with the screen locked."),
+ ("Which phones and languages does it support?","Tipsy Glow is for Android and available on Google Play. The app is available in 12 languages: {langs}.")]),
+'zh': ("常见问题", [
+ ("微醺 Tipsy Glow 是什么？","微醺 Tipsy Glow 是一款为情侣打造的 Android 浪漫氛围灯应用，把 15 种动态灯光、慢节奏浪漫纯音乐和 6 种白噪音合在一个全屏应用里。"),
+ ("微醺要付费吗？","免费下载，30 天全功能试用，之后一次性买断，永久使用，没有订阅。"),
+ ("需要注册账号或联网吗？","不需要。无需账号，离线可用，也不收集数据。"),
+ ("包含哪些灯光和声音？","灯光：{lights}。环境声：{amb}。音乐为内置。"),
+ ("锁屏后音乐还会继续播放吗？","会。音乐内置，无缝循环，锁屏后继续播放。"),
+ ("支持哪些手机和语言？","微醺适用于 Android 手机，可在 Google Play 获取。应用支持以下 12 种语言：{langs}。")]),
+'zh-hant': ("常見問題", [
+ ("微醺 Tipsy Glow 是什麼？","微醺 Tipsy Glow 是為情侶打造的 Android 浪漫氣氛燈應用程式，把 15 種動態燈光、慢節奏浪漫純音樂和 6 種白噪音合在一個全螢幕應用程式裡。"),
+ ("微醺需要付費嗎？","免費下載，30 天完整功能試用，之後一次性買斷，永久使用，沒有訂閱。"),
+ ("需要註冊帳號或連網嗎？","不需要。不需帳號，離線可用，也不蒐集資料。"),
+ ("包含哪些燈光和聲音？","燈光：{lights}。環境音：{amb}。音樂為內建。"),
+ ("鎖定螢幕後音樂還會繼續播放嗎？","會。音樂內建，無縫循環，鎖定螢幕後繼續播放。"),
+ ("支援哪些手機和語言？","微醺適用於 Android 手機，可在 Google Play 取得。應用程式支援以下 12 種語言：{langs}。")]),
+'ja': ("よくある質問", [
+ ("Tipsy Glow とは？","Tipsy Glow は、Android 向けのカップル用ロマンチック・ムードライトです。15種類のライト、ゆったりしたインスト音楽、6種類のホワイトノイズをひとつの全画面アプリにまとめました。"),
+ ("Tipsy Glow は無料ですか？","ダウンロードは無料で、30日間はすべての機能をお試しいただけます。その後は一度の購入でずっと使えます。サブスクリプションはありません。"),
+ ("アカウントやインターネット接続は必要ですか？","いいえ。アカウントは不要で、オフラインで使え、データも収集しません。"),
+ ("どんなライトと音が入っていますか？","ライト：{lights}。環境音：{amb}。音楽はアプリに内蔵されています。"),
+ ("画面をロックしても音楽は流れますか？","はい。音楽は内蔵で、途切れず繰り返し、画面をロックしても流れ続けます。"),
+ ("対応する端末と言語は？","Tipsy Glow は Android 向けで、Google Play で入手できます。アプリは次の12言語に対応しています：{langs}。")]),
+'ko': ("자주 묻는 질문", [
+ ("Tipsy Glow는 어떤 앱인가요?","Tipsy Glow는 Android용 커플 로맨틱 무드등 앱입니다. 15가지 조명, 느린 연주곡, 6가지 백색소음을 하나의 전체 화면 앱에 담았습니다."),
+ ("Tipsy Glow는 무료인가요?","무료로 다운로드할 수 있고 30일 동안 모든 기능을 써 볼 수 있습니다. 이후 한 번 결제하면 계속 사용할 수 있으며 구독은 없습니다."),
+ ("계정이나 인터넷 연결이 필요한가요?","아니요. 계정이 필요 없고, 오프라인에서 사용할 수 있으며, 수집하는 데이터가 없습니다."),
+ ("어떤 조명과 소리가 들어 있나요?","조명: {lights}. 환경음: {amb}. 음악은 앱에 내장되어 있습니다."),
+ ("화면이 잠겨도 음악이 계속 재생되나요?","네. 음악은 내장되어 있고, 끊김 없이 반복되며, 화면이 잠겨도 계속 재생됩니다."),
+ ("어떤 기기와 언어를 지원하나요?","Tipsy Glow는 Android용이며 Google Play에서 받을 수 있습니다. 앱은 다음 12개 언어를 지원합니다: {langs}.")]),
+'es': ("Preguntas frecuentes", [
+ ("¿Qué es Tipsy Glow?","Tipsy Glow es una luz ambiental romántica para parejas en Android. Reúne 15 luces, música instrumental lenta y 6 sonidos de ruido blanco en una app a pantalla completa."),
+ ("¿Tipsy Glow es gratis?","La descarga es gratuita e incluye 30 días de acceso completo. Después, un solo pago la desbloquea para siempre. No hay suscripción."),
+ ("¿Necesita cuenta o conexión a internet?","No. No hay cuenta, funciona sin conexión y no recopila datos."),
+ ("¿Qué luces y sonidos incluye?","Luces: {lights}. Sonidos ambientales: {amb}. La música viene incluida en la app."),
+ ("¿La música sigue sonando con la pantalla bloqueada?","Sí. La música está integrada, se repite sin cortes y sigue sonando con la pantalla bloqueada."),
+ ("¿Qué teléfonos e idiomas admite?","Tipsy Glow es para Android y está disponible en Google Play. La app está disponible en estos 12 idiomas: {langs}.")]),
+'fr': ("Questions fréquentes", [
+ ("Qu’est-ce que Tipsy Glow ?","Tipsy Glow est une lumière d’ambiance romantique pour couples, sur Android. Elle réunit 15 lumières, de la musique instrumentale lente et 6 bruits blancs dans une appli en plein écran."),
+ ("Tipsy Glow est-elle gratuite ?","Le téléchargement est gratuit, avec 30 jours d’accès complet. Ensuite, un seul achat la débloque pour toujours. Sans abonnement."),
+ ("Faut-il un compte ou une connexion internet ?","Non. Aucun compte, fonctionne hors connexion, aucune donnée collectée."),
+ ("Quelles lumières et quels sons sont inclus ?","Lumières : {lights}. Sons d’ambiance : {amb}. La musique est intégrée à l’appli."),
+ ("La musique continue-t-elle écran verrouillé ?","Oui. La musique est intégrée, en boucle continue, et la lecture se poursuit écran verrouillé."),
+ ("Quels téléphones et quelles langues sont pris en charge ?","Tipsy Glow est conçue pour Android et disponible sur Google Play. L’appli est disponible en 12 langues : {langs}.")]),
+'de': ("Häufige Fragen", [
+ ("Was ist Tipsy Glow?","Tipsy Glow ist ein romantisches Stimmungslicht für Paare auf Android. Die App vereint 15 Lichter, ruhige Instrumentalmusik und 6 Umgebungsgeräusche im Vollbild."),
+ ("Ist Tipsy Glow kostenlos?","Der Download ist kostenlos, mit 30 Tagen voller Funktion. Danach schaltet ein einmaliger Kauf alles dauerhaft frei. Es gibt kein Abo."),
+ ("Braucht man ein Konto oder Internet?","Nein. Kein Konto, funktioniert offline, es werden keine Daten erfasst."),
+ ("Welche Lichter und Klänge sind enthalten?","Lichter: {lights}. Umgebungsgeräusche: {amb}. Die Musik ist in der App enthalten."),
+ ("Läuft die Musik bei gesperrtem Bildschirm weiter?","Ja. Die Musik ist eingebaut, wird nahtlos wiederholt und läuft bei gesperrtem Bildschirm weiter."),
+ ("Welche Geräte und Sprachen werden unterstützt?","Tipsy Glow ist für Android und bei Google Play erhältlich. Die App gibt es in diesen 12 Sprachen: {langs}.")]),
+'pt': ("Perguntas frequentes", [
+ ("O que é o Tipsy Glow?","O Tipsy Glow é uma luz ambiente romântica para casais no Android. Reúne 15 luzes, música instrumental lenta e 6 sons de ruído branco em um app em tela cheia."),
+ ("O Tipsy Glow é grátis?","O download é gratuito, com 30 dias de acesso completo. Depois, uma compra única o libera para sempre. Não há assinatura."),
+ ("Precisa de conta ou de internet?","Não. Não há conta, funciona offline e não coleta dados."),
+ ("Quais luzes e sons estão incluídos?","Luzes: {lights}. Sons ambiente: {amb}. A música já vem no app."),
+ ("A música continua tocando com a tela bloqueada?","Sim. A música é integrada, se repete sem cortes e continua tocando com a tela bloqueada."),
+ ("Quais celulares e idiomas são compatíveis?","O Tipsy Glow é para Android e está disponível no Google Play. O app está disponível nestes 12 idiomas: {langs}.")]),
+'ru': ("Частые вопросы", [
+ ("Что такое Tipsy Glow?","Tipsy Glow — романтический свет для пар на Android. В одном полноэкранном приложении собраны 15 видов света, медленная инструментальная музыка и 6 звуков белого шума."),
+ ("Tipsy Glow бесплатный?","Скачать можно бесплатно, 30 дней доступны все функции. Затем разовая покупка открывает приложение навсегда. Подписки нет."),
+ ("Нужен ли аккаунт или интернет?","Нет. Аккаунт не нужен, приложение работает офлайн и не собирает данные."),
+ ("Какие виды света и звуки есть в приложении?","Свет: {lights}. Фоновые звуки: {amb}. Музыка встроена в приложение."),
+ ("Играет ли музыка при заблокированном экране?","Да. Музыка встроена, зациклена без пауз и продолжает играть при заблокированном экране."),
+ ("Какие телефоны и языки поддерживаются?","Tipsy Glow предназначен для Android и доступен в Google Play. Приложение поддерживает 12 языков: {langs}.")]),
+'ar': ("الأسئلة الشائعة", [
+ ("ما هو Tipsy Glow؟","Tipsy Glow إضاءة أجواء رومانسية للأزواج على أندرويد. يجمع 15 إضاءة وموسيقى هادئة و6 أصوات ضوضاء بيضاء في تطبيق واحد بملء الشاشة."),
+ ("هل Tipsy Glow مجاني؟","التحميل مجاني مع 30 يومًا من الوصول الكامل. بعدها تفتحه دفعة واحدة للأبد. لا يوجد اشتراك."),
+ ("هل يحتاج إلى حساب أو إنترنت؟","لا. لا يوجد حساب، ويعمل بدون إنترنت، ولا يجمع أي بيانات."),
+ ("ما الإضاءات والأصوات المتوفرة؟","الإضاءات: {lights}. الأصوات المحيطة: {amb}. الموسيقى مدمجة في التطبيق."),
+ ("هل تستمر الموسيقى عند قفل الشاشة؟","نعم. الموسيقى مدمجة وتتكرر دون انقطاع وتستمر مع قفل الشاشة."),
+ ("ما الهواتف واللغات المدعومة؟","Tipsy Glow لأندرويد ومتوفر على Google Play. يدعم التطبيق 12 لغة: {langs}.")]),
+'id': ("Pertanyaan umum", [
+ ("Apa itu Tipsy Glow?","Tipsy Glow adalah lampu suasana romantis untuk pasangan di Android. Aplikasi layar penuh ini menggabungkan 15 lampu, musik instrumental yang tenang, dan 6 suara white noise."),
+ ("Apakah Tipsy Glow gratis?","Unduhannya gratis dengan akses penuh selama 30 hari. Setelah itu, sekali bayar untuk selamanya. Tanpa langganan."),
+ ("Perlu akun atau internet?","Tidak. Tanpa akun, bisa dipakai offline, dan tidak mengumpulkan data."),
+ ("Lampu dan suara apa saja yang ada?","Lampu: {lights}. Suara latar: {amb}. Musik sudah tertanam di aplikasi."),
+ ("Apakah musik tetap berputar saat layar terkunci?","Ya. Musik sudah tertanam, berputar tanpa jeda, dan tetap berputar saat layar terkunci."),
+ ("Ponsel dan bahasa apa yang didukung?","Tipsy Glow untuk Android dan tersedia di Google Play. Aplikasi tersedia dalam 12 bahasa berikut: {langs}.")]),
+}

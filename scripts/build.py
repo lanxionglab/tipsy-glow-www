@@ -3,6 +3,7 @@
 import os, sys, json, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from ui_text import UI
+from faq import FAQ, SEP
 from l10n import T, LIGHTS, AMBIENT, SHOT_IDX, NATIVE, LIVE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,7 +63,7 @@ def head(title, desc, canon, extra, lang, dirn, ld):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{BASE}/assets/img/feature-1024x500.png">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',',':'))}</script>
+{''.join('<script type="application/ld+json">'+json.dumps(x, ensure_ascii=False, separators=(',',':'))+'</script>' for x in (ld if isinstance(ld, list) else [ld]))}
 <style>{CSS}</style>
 </head>
 '''
@@ -116,11 +117,22 @@ def hero_stage(label, k):
     layers = ''.join(f'<div class="layer l{i+1}" aria-hidden="true">{scene_html(kd)}{ui_html(kd,k)}</div>' for i,kd in enumerate(('candle','aurora','heart')))
     return f'<div class="stage hero-stage" role="img" aria-label="{e(label)}">{layers}</div>'
 
+def faq_items(k):
+    sep = SEP.get(k, ', ')
+    fill = {'lights': sep.join(LIGHTS[k].split('|')), 'amb': sep.join(AMBIENT[k].split('|')), 'langs': sep.join(NATIVE[x] for x in ORDER)}
+    head_, qa = FAQ[k]
+    return head_, [(q, a.format(**fill)) for q, a in qa]
+
+def faq_ld(k):
+    _, qa = faq_items(k)
+    return {"@context":"https://schema.org","@type":"FAQPage","inLanguage":HREFLANG[k],
+            "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qa]}
+
 def lang_page(k):
     t = T[k]; dirn = t.get('dir','ltr')
     lights = LIGHTS[k].split('|'); amb = AMBIENT[k].split('|')
     desc = t['desc']
-    page = head(t['title'], desc, url(k), alternates(), t['html'], dirn, software_ld(t,k,desc))
+    page = head(t['title'], desc, url(k), alternates(), t['html'], dirn, [software_ld(t,k,desc), faq_ld(k)])
     shots = ''
     for i in range(8):
         n = f"phone-0{i+1}"
@@ -133,6 +145,8 @@ def lang_page(k):
     def card(key, cls=''):
         h, p = t[key]; return f'<article class="card {cls}"><h3>{e(h)}</h3><p>{e(p)}</p></article>'
     live_items = ''.join(f'<li><figure>{stage(kd, t["name"]+": "+lights[ix], k)}<figcaption>{e(lights[ix])}</figcaption></figure></li>' for kd,ix in (('candle',2),('aurora',9),('heart',4)))
+    fh, fqa = faq_items(k)
+    faq_html = ''.join(f'<details class="qa"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in fqa)
     body = f'''<body>
 <a class="skip" href="#main">{e(t['title'].split(':')[0])}</a>
 <div class="glow" aria-hidden="true"></div>
@@ -165,6 +179,7 @@ def lang_page(k):
 <div class="wide"><ul class="chips ambient" aria-label="{e(t['noise'][0])}">{achips}</ul></div>
 {card('imm')}{card('moments')}{card('priv','wide')}
 </section>
+<section class="faq" aria-labelledby="f-h"><h2 id="f-h">{e(fh)}</h2>{faq_html}</section>
 <section class="final"><h2>{e(t['dl'])}</h2>{badge(t,'big',k)}</section>
 </main>
 <footer>
@@ -228,7 +243,26 @@ def w(path, s):
 w('index.html', root_page())
 for k in ORDER: w(f'{k}/index.html', lang_page(k))
 w('sitemap.xml', sitemap())
-w('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+BOTS = ['Googlebot','Bingbot','OAI-SearchBot','ChatGPT-User','GPTBot','ClaudeBot','Claude-User','Claude-SearchBot','PerplexityBot','Perplexity-User','Google-Extended','Applebot-Extended']
+w('robots.txt', '# 欢迎搜索引擎与 AI 搜索/助手抓取本站\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in BOTS) + f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+LLMS = f"""# Tipsy Glow (微醺)
+
+> Tipsy Glow (微醺) is a romantic mood light app for couples on Android. It combines 15 living lights, slow instrumental music and 6 white-noise sounds in one full-screen app. Free to download with 30 days of full access, then a single one-time purchase unlocks it for good (no subscription). No account, works offline, collects no data.
+
+## Facts
+- Platform: Android only. Install: {PLAY}
+- Lights (15): {', '.join(LIGHTS['en'].split('|'))}
+- Ambient sounds (6): {', '.join(AMBIENT['en'].split('|'))}
+- Music: slow instrumental tracks, built in, plays with the screen locked
+- App languages (12): {', '.join(NATIVE[x] for x in ORDER)}
+- Privacy policy: {PRIVACY}
+
+## Website (one page per language)
+""" + ''.join(f"- [{NATIVE[x]}]({url(x)})\n" for x in ORDER) + f"""
+## Optional
+- [Sitemap]({BASE}/sitemap.xml)
+"""
+w('llms.txt', LLMS)
 w('CNAME', 'tipsyglow.corebug.top\n')
 w('.nojekyll', '')
 w('404.html', head('404 | Tipsy Glow','Page not found',BASE+'/404.html','<meta name="robots" content="noindex">','en','ltr',{"@context":"https://schema.org"})
