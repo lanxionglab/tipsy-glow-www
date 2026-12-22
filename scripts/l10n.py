@@ -218,3 +218,5 @@ T['id'] = dict(name="Tipsy Glow", html="id",
  privlink="Kebijakan Privasi", credit="Musik: “Slow Jam” dan “Late Night Radio” oleh Kevin MacLeod (incompetech.com), lisensi CC BY 4.0.",
  lang="Bahasa", home="Beranda Tipsy Glow")
 NATIVE = {'en':'English','zh':'简体中文','zh-hant':'繁體中文','ja':'日本語','ko':'한국어','es':'Español','fr':'Français','de':'Deutsch','pt':'Português','ru':'Русский','ar':'العربية','id':'Bahasa Indonesia'}
+
+LIVE = {'en': 'Watch the light move', 'zh': '看光流动', 'zh-hant': '看光流動', 'ja': '光のゆらぎを見る', 'ko': '움직이는 빛 보기', 'es': 'Mira cómo se mueve la luz', 'fr': 'Voyez la lumière bouger', 'de': 'Seht das Licht in Bewegung', 'pt': 'Veja a luz em movimento', 'ru': 'Посмотрите, как движется свет', 'ar': 'شاهدا الضوء وهو يتحرك', 'id': 'Lihat cahaya bergerak'}

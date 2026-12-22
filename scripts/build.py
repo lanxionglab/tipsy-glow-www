@@ -2,7 +2,7 @@
 """生成 12 个语言页 + 根页(x-default) + sitemap.xml + robots.txt + 404.html。用法：python3 scripts/build.py"""
 import os, sys, json, html as H
 sys.path.insert(0, os.path.dirname(__file__))
-from l10n import T, LIGHTS, AMBIENT, SHOT_IDX, NATIVE
+from l10n import T, LIGHTS, AMBIENT, SHOT_IDX, NATIVE, LIVE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://tipsyglow.corebug.top"
@@ -88,6 +88,18 @@ def software_ld(t, k, desc):
       "publisher":{"@type":"Organization","name":"Lanxiong Lab"}
     }
 
+def stage(kind, label):
+    """用 CSS 复刻 app 内灯效（参数取自 afterglow lib/features/lights/scenes）。"""
+    if kind == 'candle':
+        inner = '<i class="c-halo"></i><i class="c-flame"></i><i class="c-core"></i>'
+    elif kind == 'aurora':
+        inner = '<i class="a-band a1"></i><i class="a-band a2"></i><i class="a-band a3"></i>' + ''.join(
+            f'<b class="a-star" style="--x:{x};--y:{y};--d:{d};--i:{i}"></b>' for i,(x,y,d) in enumerate(
+            [(40,40,2),(110,90,3),(190,30,2),(260,110,2),(330,60,3),(70,170,2),(300,190,2),(150,150,2)]))
+    else:
+        inner = '<i class="h-ring"></i><i class="h-ring r2"></i><i class="h-big"></i><i class="h-small"></i>'
+    return f'<div class="stage {kind}" role="img" aria-label="{e(label)}"><div class="scene" aria-hidden="true">{inner}</div></div>'
+
 def lang_page(k):
     t = T[k]; dirn = t.get('dir','ltr')
     lights = LIGHTS[k].split('|'); amb = AMBIENT[k].split('|')
@@ -104,6 +116,7 @@ def lang_page(k):
     facts = ''.join(f'<li>{e(x)}</li>' for x in t['facts'])
     def card(key, cls=''):
         h, p = t[key]; return f'<article class="card {cls}"><h3>{e(h)}</h3><p>{e(p)}</p></article>'
+    live_items = ''.join(f'<li><figure>{stage(kd, t["name"]+": "+lights[ix])}<figcaption>{e(lights[ix])}</figcaption></figure></li>' for kd,ix in (('candle',2),('aurora',9),('heart',4)))
     body = f'''<body>
 <a class="skip" href="#main">{e(t['title'].split(':')[0])}</a>
 <div class="glow" aria-hidden="true"></div>
@@ -118,6 +131,10 @@ def lang_page(k):
 <ul class="facts">{facts}</ul>
 </div>
 <div class="hero-shot"><img src="/assets/img/phone-01-720.webp" srcset="/assets/img/phone-01-360.webp 360w, /assets/img/phone-01-720.webp 720w" sizes="(min-width:760px) 320px, 62vw" width="360" height="800" fetchpriority="high" decoding="async" alt="{e(t['shot'])}: {e(lights[SHOT_IDX[0]])}"></div>
+</section>
+<section class="gallery live" aria-labelledby="l-h">
+<h2 id="l-h">{e(LIVE[k])}</h2>
+<ul class="track live-track">{live_items}</ul>
 </section>
 <section class="gallery" aria-labelledby="g-h">
 <h2 id="g-h">{e(t['gallery'])}</h2>
@@ -140,7 +157,7 @@ def lang_page(k):
 <ul class="langs">{langnav(k)}</ul>
 <p class="copy">© Tipsy Glow</p>
 </footer>
-<script>document.querySelectorAll('.lang a,.langs a').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('tg-lang',a.getAttribute('hreflang'))}}catch(e){{}}}})}});document.querySelectorAll('.nav').forEach(function(b){{b.addEventListener('click',function(){{var t=b.parentNode.querySelector('.track');t.scrollBy({{left:b.dataset.d*t.clientWidth*0.8,behavior:'smooth'}})}})}});</script>
+<script>document.querySelectorAll('.lang a,.langs a').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('tg-lang',a.getAttribute('hreflang'))}}catch(e){{}}}})}});var io=window.IntersectionObserver&&new IntersectionObserver(function(es){{es.forEach(function(x){{x.target.classList.toggle('off',!x.isIntersecting)}})}});document.querySelectorAll('.stage').forEach(function(x){{io&&io.observe(x)}});document.querySelectorAll('.nav').forEach(function(b){{b.addEventListener('click',function(){{var t=b.parentNode.querySelector('.track');t.scrollBy({{left:b.dataset.d*t.clientWidth*0.8,behavior:'smooth'}})}})}});</script>
 </body>
 </html>
 '''
