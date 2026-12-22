@@ -2,6 +2,7 @@
 """生成 12 个语言页 + 根页(x-default) + sitemap.xml + robots.txt + 404.html。用法：python3 scripts/build.py"""
 import os, sys, json, html as H
 sys.path.insert(0, os.path.dirname(__file__))
+from ui_text import UI
 from l10n import T, LIGHTS, AMBIENT, SHOT_IDX, NATIVE, LIVE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -88,7 +89,9 @@ def software_ld(t, k, desc):
       "publisher":{"@type":"Organization","name":"Lanxiong Lab"}
     }
 
-def stage(kind, label):
+KEY = {'candle':'Candle','aurora':'Aurora','heart':'Heart'}
+
+def scene_html(kind):
     """用 CSS 复刻 app 内灯效（参数取自 afterglow lib/features/lights/scenes）。"""
     if kind == 'candle':
         inner = '<i class="c-halo"></i><i class="c-flame"></i><i class="c-core"></i>'
@@ -98,14 +101,19 @@ def stage(kind, label):
             [(40,40,2),(110,90,3),(190,30,2),(260,110,2),(330,60,3),(70,170,2),(300,190,2),(150,150,2)]))
     else:
         inner = '<i class="h-ring"></i><i class="h-ring r2"></i><i class="h-big"></i><i class="h-small"></i>'
-    return f'<div class="stage" role="img" aria-label="{e(label)}"><div class="scene {kind}" aria-hidden="true">{inner}</div></div>'
+    return f'<div class="scene {kind}" aria-hidden="true">{inner}</div>'
 
-def scene_inner(kind):
-    st = stage(kind, '')
-    return st[st.index('<div class="scene'):-len('</div>')]
+def ui_html(kind, k):
+    """app 界面文字：相伴计时、灯效名、灯效小诗（取自各语言 arb）。"""
+    u = UI[k]; x = KEY[kind]
+    return (f'<div class="ui" aria-hidden="true"><div class="tm"><span>{e(u["timer"])}</span><i></i><span class="tick">00:03:27</span></div>'
+            f'<div class="nm"><b>{e(u["name"][x])}</b><hr><p>{e(u["poem"][x])}</p></div></div>')
 
-def hero_stage(label):
-    layers = ''.join(f'<div class="layer l{i+1}" aria-hidden="true">{scene_inner(kd)}</div>' for i,kd in enumerate(('candle','aurora','heart')))
+def stage(kind, label, k):
+    return f'<div class="stage" role="img" aria-label="{e(label)}">{scene_html(kind)}{ui_html(kind,k)}</div>'
+
+def hero_stage(label, k):
+    layers = ''.join(f'<div class="layer l{i+1}" aria-hidden="true">{scene_html(kd)}{ui_html(kd,k)}</div>' for i,kd in enumerate(('candle','aurora','heart')))
     return f'<div class="stage hero-stage" role="img" aria-label="{e(label)}">{layers}</div>'
 
 def lang_page(k):
@@ -124,7 +132,7 @@ def lang_page(k):
     facts = ''.join(f'<li>{e(x)}</li>' for x in t['facts'])
     def card(key, cls=''):
         h, p = t[key]; return f'<article class="card {cls}"><h3>{e(h)}</h3><p>{e(p)}</p></article>'
-    live_items = ''.join(f'<li><figure>{stage(kd, t["name"]+": "+lights[ix])}<figcaption>{e(lights[ix])}</figcaption></figure></li>' for kd,ix in (('candle',2),('aurora',9),('heart',4)))
+    live_items = ''.join(f'<li><figure>{stage(kd, t["name"]+": "+lights[ix], k)}<figcaption>{e(lights[ix])}</figcaption></figure></li>' for kd,ix in (('candle',2),('aurora',9),('heart',4)))
     body = f'''<body>
 <a class="skip" href="#main">{e(t['title'].split(':')[0])}</a>
 <div class="glow" aria-hidden="true"></div>
@@ -138,7 +146,7 @@ def lang_page(k):
 {badge(t,'',k)}
 <ul class="facts">{facts}</ul>
 </div>
-<div class="hero-shot">{hero_stage(t['name']+': '+' / '.join(lights[i] for i in (2,9,4)))}</div>
+<div class="hero-shot">{hero_stage(t['name']+': '+' / '.join(lights[i] for i in (2,9,4)), k)}</div>
 </section>
 <section class="gallery live" aria-labelledby="l-h">
 <h2 id="l-h">{e(LIVE[k])}</h2>
@@ -165,7 +173,7 @@ def lang_page(k):
 <ul class="langs">{langnav(k)}</ul>
 <p class="copy">© Tipsy Glow</p>
 </footer>
-<script>document.querySelectorAll('.lang a,.langs a').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('tg-lang',a.getAttribute('hreflang'))}}catch(e){{}}}})}});var io=window.IntersectionObserver&&new IntersectionObserver(function(es){{es.forEach(function(x){{x.target.classList.toggle('off',!x.isIntersecting)}})}});document.querySelectorAll('.stage').forEach(function(x){{io&&io.observe(x)}});document.querySelectorAll('.nav').forEach(function(b){{b.addEventListener('click',function(){{var t=b.parentNode.querySelector('.track');t.scrollBy({{left:b.dataset.d*t.clientWidth*0.8,behavior:'smooth'}})}})}});</script>
+<script>document.querySelectorAll('.lang a,.langs a').forEach(function(a){{a.addEventListener('click',function(){{try{{localStorage.setItem('tg-lang',a.getAttribute('hreflang'))}}catch(e){{}}}})}});var tk=document.querySelectorAll('.tick'),sec=207;setInterval(function(){{sec++;var m=Math.floor(sec/60),x=sec%60,h=Math.floor(m/60);m%=60;var v=('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+x).slice(-2);tk.forEach(function(n){{n.textContent=v}})}},1000);var io=window.IntersectionObserver&&new IntersectionObserver(function(es){{es.forEach(function(x){{x.target.classList.toggle('off',!x.isIntersecting)}})}});document.querySelectorAll('.stage').forEach(function(x){{io&&io.observe(x)}});document.querySelectorAll('.nav').forEach(function(b){{b.addEventListener('click',function(){{var t=b.parentNode.querySelector('.track');t.scrollBy({{left:b.dataset.d*t.clientWidth*0.8,behavior:'smooth'}})}})}});</script>
 </body>
 </html>
 '''

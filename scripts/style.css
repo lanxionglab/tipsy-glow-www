@@ -121,3 +121,13 @@ footer p{margin:.4rem 0}
 @keyframes fadeL2{0%,30%{opacity:0}36%,70%{opacity:1}72%,100%{opacity:0}}
 @keyframes fadeL3{0%,64%{opacity:0}69%,94%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.layer{animation:none!important}}
+
+/* app 界面文字叠层：相伴计时、灯效名、小诗 */
+.ui{position:absolute;inset:0;color:#fff;text-align:center;font-family:"Cormorant Garamond",Georgia,"Noto Serif","Noto Serif CJK SC","Songti SC",serif;font-weight:300;text-shadow:0 1px calc(var(--u)*8) rgba(0,0,0,.45);pointer-events:none;--u:calc(100cqw/390)}
+.tm{position:absolute;top:calc(var(--u)*70);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);font-size:calc(var(--u)*11);letter-spacing:.14em;opacity:.8}
+.tm i{width:1px;height:calc(var(--u)*11);background:rgba(255,255,255,.55)}
+.tm .tick{font-size:calc(var(--u)*22);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.nm{position:absolute;top:calc(var(--u)*370);left:calc(var(--u)*20);right:calc(var(--u)*20)}
+.nm b{display:block;font-weight:300;font-size:calc(var(--u)*38);letter-spacing:.14em;line-height:1.2}
+.nm hr{width:calc(var(--u)*32);border:0;border-top:1px solid rgba(255,255,255,.5);margin:calc(var(--u)*14) auto}
+.nm p{margin:0;font-size:calc(var(--u)*13);letter-spacing:.06em;line-height:1.6;opacity:.82}
